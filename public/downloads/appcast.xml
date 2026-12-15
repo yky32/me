@@ -6,18 +6,18 @@
     <description>Refraem updates</description>
     <language>en</language>
     <item>
-      <title>Version 0.2.45</title>
-      <pubDate>Tue, 15 Dec 2026 01:23:14 +0000</pubDate>
-      <sparkle:version>53</sparkle:version>
-      <sparkle:shortVersionString>0.2.45</sparkle:shortVersionString>
+      <title>Version 0.2.46</title>
+      <pubDate>Tue, 15 Dec 2026 03:37:04 +0000</pubDate>
+      <sparkle:version>54</sparkle:version>
+      <sparkle:shortVersionString>0.2.46</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description sparkle:descriptionFormat="plain-text"><![CDATA[Refraem-Force-Below: 0.2.43
 
 • Improvements and bug fixes in this release.
 • Install when you're ready — Refraem restarts after updating.
 
-https://github.com/yky32/refraem/compare/v0.2.44...v0.2.45]]></description>
-      <enclosure url="https://www.yky.app/downloads/Refraem-0.2.45-macOS.dmg" sparkle:edSignature="dMpbpn5EYDZxarrsj9AC+xBPS0weLc6dOm8hkyVdqjKk3qId74JV0T65+5rY+hD+i+iK0MGkx+/8hJG6fKewDg==" length="1781957" type="application/octet-stream"/>
+https://github.com/yky32/refraem/compare/v0.2.45...v0.2.46]]></description>
+      <enclosure url="https://www.yky.app/downloads/Refraem-0.2.46-macOS.dmg" sparkle:edSignature="EUazkG3+E465vdCYipSUINLXH/b3YF1SkKjYMHUeY5xJIvdZVKHSwL5fDpAa8ncB5Shtn1jiLmw6Vx3LLQ5XCA==" length="1782973" type="application/octet-stream"/>
     </item>
   </channel>
 </rss>
