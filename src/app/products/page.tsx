@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ArrowUpRight, Globe, Link2, Smartphone } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Download, Globe, Link2 } from "lucide-react";
 
+import { AppStoreIcon } from "@/components/icons/app-store";
+import { GooglePlayIcon } from "@/components/icons/google-play";
 import { InstagramIcon } from "@/components/icons/instagram";
 import { XIcon } from "@/components/icons/x";
 import { InnerPageSurface } from "@/components/layout/inner-page-surface";
@@ -16,13 +19,15 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Shipped and shipping products with their own sites and channels — including Triftly, TGT, Ordercoon, Depozio, and Soccer Terminal.",
+    "Shipped and shipping products — TGT (App, Links, Trove), Refraem, ClipVal, Triftly, and more.",
 };
 
 type Product = {
   name: string;
   description: string;
   tags?: readonly string[];
+  /** Optional product mark shown on the card */
+  logo?: string;
   /** Label next to globe icon */
   website?: string;
   /** Destination URL for the website row (omit row link if missing) */
@@ -43,61 +48,110 @@ type Product = {
   appStore?: string;
   /** iOS App Store product URL */
   appStoreUrl?: string;
+  /** Row label (default: Google Play) */
+  playStore?: string;
+  /** Google Play product URL */
+  playStoreUrl?: string;
+  /** Row label (default: Download) */
+  download?: string;
+  /** Direct download URL */
+  downloadUrl?: string;
   /** No live links yet — show as in progress */
   comingSoon?: boolean;
-  /** Show in the featured row above the rest */
-  featured?: boolean;
 };
 
+/** Featured brand: TGT ecosystem on one identity */
+const tgtBrand = {
+  name: "TGT",
+  tagline: "Coaching, link-in-bio, and paid content — one TGT account.",
+  logo: "/tgt-logo.png",
+  instagram: "tgt.hongkong",
+  instagramUrl: "https://www.instagram.com/tgt.hongkong/",
+} as const;
+
+const tgtProducts: Product[] = [
+  {
+    name: "TGT App",
+    logo: "/tgt-app-logo.png",
+    description:
+      "Programs, sessions, attendance, and payments for coaches and students. Snap a meal photo for an AI calorie estimate.",
+    website: "tgt.gg",
+    websiteUrl: "https://tgt.gg",
+    appStoreUrl:
+      "https://apps.apple.com/us/app/tgt-fitness-coaching/id6781726701",
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=gg.tgt.app2",
+    tags: ["fitness coaching", "iOS", "Android"],
+  },
+  {
+    name: "TGT Links",
+    logo: "/tgt-links-logo.svg",
+    description:
+      "Your page at tgt-l.ink/@you — profile, links, and photo albums, ready to share anywhere.",
+    website: "tgt-l.ink",
+    websiteUrl: "https://tgt-l.ink",
+    moreLinks: [
+      { label: "tgt-l.ink/@wayne", href: "https://tgt-l.ink/@wayne" },
+    ],
+    tags: ["link-in-bio", "profile"],
+  },
+  {
+    name: "Trove",
+    logo: "/trove-logo.png",
+    description:
+      "Paid video and audio. Share a link, buyers pay once, then watch on the web or in the TGT app.",
+    website: "trove.tgt.gg",
+    websiteUrl: "https://trove.tgt.gg",
+    tags: ["storefront", "paid content"],
+  },
+];
+
+/** More section — highest importance first */
 const products: Product[] = [
   {
-    name: "Triftly",
-    featured: true,
+    name: "Refraem",
+    logo: "/refraem-logo.png",
     description:
-      "Shared trip workspace — plan days with buddies, stay in sync on the road, and split expenses fairly. Plan · Spend · Share in one place.",
+      "Window layout and screen capture for Mac. Snap a window, grab the screen, then mark it up.",
+    website: "yky.app/refraem",
+    websiteUrl: "https://www.yky.app/refraem",
+    download: "Download for Mac",
+    downloadUrl: "https://www.yky.app/downloads/Refraem-0.2.69-macOS.dmg",
+    tags: ["macOS", "window layout", "screenshot"],
+  },
+  {
+    name: "ClipVal",
+    logo: "/clipval-logo.png",
+    description:
+      "Store once, tap once, paste anywhere — a private one-tap vault for values you copy all the time.",
+    website: "clipval.app",
+    websiteUrl: "https://clipval.app",
+    appStoreUrl: "https://apps.apple.com/app/id6794786428",
+    tags: ["clipboard", "privacy", "iOS"],
+  },
+  {
+    name: "Triftly",
+    logo: "/triftly-logo.png",
+    description:
+      "Plan days with buddies, stay in sync on the road, and split expenses fairly. One trip, one shared world.",
     website: "triftly.app",
     websiteUrl: "https://www.triftly.app",
     appStoreUrl:
       "https://apps.apple.com/us/app/triftly-plan-spend-share/id6759971780",
-    tags: ["travel", "plan", "spend", "share", "iOS"],
+    tags: ["travel", "explore", "plan", "spend", "share", "iOS"],
   },
   {
-    name: "TGT",
-    featured: true,
+    name: "LiD",
+    logo: "/lid-logo.png",
     description:
-      "All-in-one fitness coaching — programs, sessions, attendance, and revenue for trainers and clients, with smart routines and AI meal tools.",
-    website: "www.tgt.gg",
-    websiteUrl: "https://www.tgt.gg",
-    moreLinks: [
-      { label: "tgt-l.ink", href: "https://tgt-l.ink" },
-      { label: "tgt-l.ink/@wayne", href: "https://tgt-l.ink/@wayne" },
-    ],
-    appStoreUrl:
-      "https://apps.apple.com/us/app/tgt-fitness-coaching/id6781726701",
-    instagram: "tgt.hongkong",
-    instagramUrl: "https://www.instagram.com/tgt.hongkong/",
-    tags: ["fitness coaching", "training plans", "iOS"],
-  },
-  {
-    name: "Ordercoon",
-    comingSoon: true,
-    description:
-      "Food ordering and smart POS — menus, tickets, and service flow in one stack. Follow @ordercoon for early drops.",
-    instagram: "ordercoon",
-    tags: ["food ordering", "smart POS"],
-  },
-  {
-    name: "Depozio",
-    description:
-      "Track spending, log deposits and expenses by category, and stay on course with savings goals — quick-add widgets on iOS.",
-    website: "depozio.app",
-    websiteUrl: "https://www.depozio.app/en",
-    appStoreUrl:
-      "https://apps.apple.com/us/app/depozio/id6755875871",
-    tags: ["personal finance", "iOS"],
+      "One letter between two people. Their face as they open it. Then it's gone.",
+    website: "yky.app/lid",
+    websiteUrl: "https://www.yky.app/lid",
+    tags: ["letter", "iOS"],
   },
   {
     name: "Soccer Terminal",
+    logo: "/soccer-terminal-logo.png",
     description:
       "Live and upcoming football on a global map — league coverage and match monitoring when you need it.",
     website: "soccer-terminal.app",
@@ -105,20 +159,31 @@ const products: Product[] = [
     tags: ["football", "live scores"],
   },
   {
-    name: "Refraem",
+    name: "F1 Terminal",
+    logo: "/f1-terminal-logo.png",
     description:
-      "Window layout and screen capture for Mac. Snap a window, grab the screen, mark it up. Pronounced Reframe.",
-    website: "yky.app/refraem",
-    websiteUrl: "https://www.yky.app/refraem",
-    tags: ["macOS", "window layout", "screenshot"],
+      "Live and upcoming Grand Prix on a global map — circuit markers, season calendar, and championship standings.",
+    website: "f1-terminal.vercel.app",
+    websiteUrl: "https://f1-terminal.vercel.app",
+    tags: ["F1", "live scores"],
   },
   {
-    name: "LiD",
+    name: "Depozio",
+    logo: "/depozio-logo.png",
     description:
-      "One letter between two people. Their face as they open it. Then it's gone.",
-    website: "yky.app/lid",
-    websiteUrl: "https://www.yky.app/lid",
-    tags: ["letter", "iOS"],
+      "Log deposits and expenses by category, follow savings goals, and quick-add from the iPhone home screen.",
+    website: "depozio.app",
+    websiteUrl: "https://www.depozio.app/en",
+    appStoreUrl:
+      "https://apps.apple.com/us/app/depozio/id6755875871",
+    tags: ["personal finance", "iOS"],
+  },
+  {
+    name: "Ordercoon",
+    description:
+      "Food ordering and smart POS — menus, tickets, and service flow in one stack.",
+    instagram: "ordercoon",
+    tags: ["food ordering", "smart POS"],
   },
 ];
 
@@ -165,6 +230,17 @@ function buildPresenceRows(product: Product): PresenceRow[] {
     });
   }
 
+  if (product.downloadUrl) {
+    const label = product.download ?? "Download";
+    rows.push({
+      key: "download",
+      icon: <Download className="size-4 shrink-0 text-muted-foreground" aria-hidden />,
+      value: label,
+      href: product.downloadUrl,
+      ariaLabel: `${label} ${product.name}`,
+    });
+  }
+
   if (product.moreLinks) {
     for (const [i, link] of product.moreLinks.entries()) {
       rows.push({
@@ -181,9 +257,20 @@ function buildPresenceRows(product: Product): PresenceRow[] {
     const label = product.appStore ?? "App Store";
     rows.push({
       key: "app-store",
-      icon: <Smartphone className="size-4 shrink-0 text-muted-foreground" aria-hidden />,
+      icon: <AppStoreIcon className="size-4 shrink-0 text-muted-foreground" />,
       value: label,
       href: product.appStoreUrl,
+      ariaLabel: `Open ${label} for ${product.name}`,
+    });
+  }
+
+  if (product.playStoreUrl) {
+    const label = product.playStore ?? "Google Play";
+    rows.push({
+      key: "play-store",
+      icon: <GooglePlayIcon className="size-4 shrink-0 text-muted-foreground" />,
+      value: label,
+      href: product.playStoreUrl,
       ariaLabel: `Open ${label} for ${product.name}`,
     });
   }
@@ -333,7 +420,34 @@ function ProductCard({ product: p }: { product: Product }) {
     <Card className={cn(cardClass, "h-full")}>
       <CardHeader className="gap-3">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {p.logo ? (
+              <div
+                className={cn(
+                  "relative size-9 shrink-0 overflow-hidden rounded-xl",
+                  "bg-background/80 ring-1 ring-border/60",
+                )}
+              >
+                {p.logo.endsWith(".svg") ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- local SVG product marks
+                  <img
+                    src={p.logo}
+                    alt=""
+                    width={72}
+                    height={72}
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  <Image
+                    src={p.logo}
+                    alt=""
+                    width={72}
+                    height={72}
+                    className="size-full object-cover"
+                  />
+                )}
+              </div>
+            ) : null}
             <CardTitle className="text-xl">{p.name}</CardTitle>
             {p.comingSoon ? (
               <span className="rounded-md bg-muted/80 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-muted-foreground ring-1 ring-border/50 dark:bg-muted/50">
@@ -370,10 +484,84 @@ function ProductGrid({
   );
 }
 
-export default function ProductsPage() {
-  const featured = products.filter((p) => p.featured);
-  const more = products.filter((p) => !p.featured);
+function TgtFeaturedSection() {
+  return (
+    <section
+      className="mx-auto mt-12 max-w-5xl"
+      aria-labelledby="tgt-featured-heading"
+    >
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+        Featured
+      </p>
 
+      <div
+        className={cn(
+          "mt-4 overflow-hidden rounded-3xl",
+          "bg-gradient-to-br from-primary/[0.14] via-muted/40 to-cyan-500/[0.08]",
+          "ring-1 ring-primary/20 dark:from-primary/20 dark:via-muted/25 dark:to-cyan-400/10 dark:ring-primary/25",
+        )}
+      >
+        <div className="border-b border-border/50 px-5 py-6 sm:px-7 sm:py-7">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
+                <div
+                  className={cn(
+                    "relative size-12 shrink-0 overflow-hidden rounded-2xl sm:size-14",
+                    "bg-background/80 shadow-sm ring-1 ring-border/60",
+                  )}
+                >
+                  <Image
+                    src={tgtBrand.logo}
+                    alt={`${tgtBrand.name} logo`}
+                    width={112}
+                    height={112}
+                    className="size-full object-cover"
+                    priority
+                  />
+                </div>
+                <div className="min-w-0">
+                  <h2
+                    id="tgt-featured-heading"
+                    className="text-2xl font-semibold tracking-tight sm:text-3xl"
+                  >
+                    {tgtBrand.name}
+                  </h2>
+                  <p className="mt-1 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {tgtBrand.tagline}
+                  </p>
+                </div>
+              </div>
+            </div>
+            <a
+              href={tgtBrand.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium",
+                "bg-background/70 text-muted-foreground ring-1 ring-border/60",
+                "transition-colors hover:text-foreground hover:ring-primary/30",
+              )}
+              aria-label={`Open Instagram @${tgtBrand.instagram}`}
+            >
+              <InstagramIcon className="size-3.5" />
+              @{tgtBrand.instagram}
+            </a>
+          </div>
+        </div>
+
+        <div className="p-4 sm:p-5">
+          <ProductGrid
+            items={tgtProducts}
+            className="sm:grid-cols-2 xl:grid-cols-3"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function ProductsPage() {
   return (
     <InnerPageSurface>
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
@@ -394,27 +582,17 @@ export default function ProductsPage() {
           </blockquote>
         </header>
 
-        <section className="mx-auto mt-12 max-w-5xl" aria-labelledby="featured-heading">
+        <TgtFeaturedSection />
+
+        <section className="mx-auto mt-14 max-w-5xl" aria-labelledby="more-heading">
           <h2
-            id="featured-heading"
+            id="more-heading"
             className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"
           >
-            Featured
+            More
           </h2>
-          <ProductGrid items={featured} className="mt-4 xl:grid-cols-2" />
+          <ProductGrid items={products} className="mt-4 xl:grid-cols-3" />
         </section>
-
-        {more.length > 0 ? (
-          <section className="mx-auto mt-14 max-w-5xl" aria-labelledby="more-heading">
-            <h2
-              id="more-heading"
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"
-            >
-              More
-            </h2>
-            <ProductGrid items={more} className="mt-4 xl:grid-cols-3" />
-          </section>
-        ) : null}
       </div>
     </InnerPageSurface>
   );

@@ -168,6 +168,27 @@ export function SiteHeader() {
           </span>
         </Link>
 
+        <a
+          href={siteConfig.links.tgtLinks}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            "hidden min-w-0 max-w-[min(16rem,32vw)] items-center gap-2 rounded-full",
+            "bg-muted/50 px-3 py-1.5 font-mono text-[11px] font-semibold tracking-tight text-foreground",
+            "ring-1 ring-border/60 transition-colors hover:bg-muted hover:ring-primary/30 md:inline-flex",
+          )}
+          aria-label="Open my TGT Links"
+        >
+          <img
+            src="/tgt-links-logo.svg"
+            alt=""
+            width={16}
+            height={16}
+            className="size-4 shrink-0 rounded-[4px]"
+          />
+          <span className="truncate">{siteConfig.links.tgtLinksLabel}</span>
+        </a>
+
         <div className="hidden items-center gap-1 md:flex">
           <NavLinks className="mr-2" />
           <ThemeToggle />
@@ -195,6 +216,22 @@ export function SiteHeader() {
                   className="gap-2"
                   onNavigate={() => setMobileOpen(false)}
                 />
+                <a
+                  href={siteConfig.links.tgtLinks}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="mx-1 inline-flex items-center gap-2 rounded-lg px-3 py-2 font-mono text-sm font-semibold text-foreground ring-1 ring-border/60 hover:bg-muted/45"
+                >
+                  <img
+                    src="/tgt-links-logo.svg"
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="size-[18px] shrink-0 rounded-[4px]"
+                  />
+                  {siteConfig.links.tgtLinksLabel}
+                </a>
                 <div>
                   <p className="px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     More

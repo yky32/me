@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TGT Links">
+  <rect width="512" height="512" rx="112" fill="#181716"/>
+  <!-- Two routes share a destination. Angular corners borrow the TGT mark's construction language. -->
+  <path d="M120 119v256h138l134-134V119" fill="none" stroke="#FF8046" stroke-width="38" stroke-linecap="square" stroke-linejoin="bevel"/>
+  <path d="M187 120h136v110l-72 72h-64" fill="none" stroke="#F6F1E9" stroke-width="35" stroke-linecap="square" stroke-linejoin="bevel"/>
+  <circle cx="392" cy="119" r="13" fill="#FF8046"/>
+</svg>

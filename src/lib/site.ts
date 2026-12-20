@@ -19,5 +19,8 @@ export const siteConfig = {
   links: {
     github: "https://github.com/yky32",
     linkedin: "https://www.linkedin.com/in/wayneyu-dev",
+    /** Personal TGT Links page */
+    tgtLinks: "https://tgt-l.ink/@wayne",
+    tgtLinksLabel: "tgt-l.ink/@wayne",
   },
 } as const;
